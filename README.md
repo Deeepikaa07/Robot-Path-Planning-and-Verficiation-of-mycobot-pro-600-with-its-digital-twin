@@ -1,86 +1,110 @@
-Connecting MyCobot Pro 600 with Its Digital Twin
+# 🤖 Connecting MyCobot Pro 600 with Its Digital Twin
 
-This project demonstrates the process of connecting the MyCobot Pro 600 robotic arm with its digital twin for robot path planning, verification, and real-world execution. The goal is to build a synchronized environment where both the physical and virtual robots can operate in coordination.
+This project demonstrates how to **connect the MyCobot Pro 600** robotic arm with its **digital twin** to perform path planning, simulation, and real-world motion execution.  
+The setup allows verification of robot movements in a virtual environment before physically executing them.
 
-Overview
+---
 
-The project involves creating a digital twin of the MyCobot Pro 600 in a simulation environment and establishing TCP/IP communication between the robot and the computer. The robot is programmed using Python socket programming to execute motion paths that are first verified within the digital twin.
+## 🧩 Overview
 
-Prerequisites
+This repository contains:
+- Digital twin configuration files  
+- Python scripts for **TCP/IP socket communication**  
+- MATLAB/ROS integration scripts for motion simulation  
+- Setup instructions and project documentation  
 
-Before running this project, ensure you have:
+---
 
-Completed all required setup and preliminary configurations from previous labs (e.g., calibration, environment setup).
+## 🧠 Prerequisites
 
-Installed the necessary software and verified compatibility with your system.
+Before you begin, make sure you have:
 
-Access to a MyCobot Pro 600 and required peripherals (AI Kit camera, Ethernet connection, etc.).
+- ✅ Completed the setup from previous labs (robot calibration, software installations)
+- ✅ Access to the **MyCobot Pro 600**
+- ✅ A computer with the required software
 
-Software Requirements
+### 💻 Software Requirements
 
-MATLAB – for digital twin modeling and communication.
-Get MATLAB for ASU students
+| Software | Purpose | Reference |
+|-----------|----------|------------|
+| **MATLAB** | Digital twin simulation | [Get MATLAB for ASU students](https://asu.service-now.com) |
+| **ROS** | Robot Operating System integration | [ROS Tutorials](https://wiki.ros.org/ROS/Tutorials) |
+| **Python** | Socket programming | [Python Sockets Guide](https://realpython.com/python-sockets/) |
+| **OpenCV** | arUco marker detection | [OpenCV arUco Docs](https://docs.opencv.org/master/d5/dae/tutorial_aruco_detection.html) |
+| **Blender** | 3D modeling (optional) | [Learn Blender](https://www.blender.org/support/tutorials/) |
 
-ROS (Robot Operating System) – for robot communication and simulation.
-Learn ROS here
+---
 
-Blender – for 3D modeling and visualization.
-Learn Blender here
+## ⚙️ Project Tasks
 
-Python – for socket programming and command execution.
-Learn Python socket programming
+### 1️⃣ Robot Kinematics
+- Define and verify the **homogeneous transformations** for all joints of the MyCobot Pro 600.
 
-OpenCV – for working with arUco markers.
-OpenCV arUco documentation
+### 2️⃣ Digital Twin Creation
+- Build a **digital twin** in MATLAB, ROS, or Blender.
+- Ensure the digital twin accurately reflects the physical robot.
 
-Tasks
-1. Robot Kinematics
+### 3️⃣ Socket Programming & Communication
+Connect the robot to your computer and send movement commands through **Python sockets** or **MATLAB TCP/IP**.
 
-Define and verify the homogeneous transformations for the MyCobot Pro 600.
+Example setup steps:
 
-2. Digital Twin Creation
+```bash
+# Connect robot and enable TCP Server
+Go to: Tools → Configuration → Network/Serial Port → Start TCP Server
 
-Develop a digital twin of the robot using MATLAB, ROS, or another 3D simulation platform.
+# Bring robot to home position
+Return to Home
 
-Ensure the digital twin mirrors the physical robot configuration.
+# Run Python control script
+python robot_control.py
+```
 
-3. Robot Programming via Socket Communication
+Example snippet (Python):
+```python
+import socket
 
-Connect the robot to your computer through Ethernet.
+HOST = "192.168.1.10"  # Robot IP
+PORT = 9000
 
-Use Python (or MATLAB) to send and execute robot motion commands.
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.connect((HOST, PORT))
+s.sendall(b"MOVJ 0 0 0 0 0 0\n")
+s.close()
+```
 
-Example steps include:
+---
 
-Booting into RoboFlow OS on the robot.
+### 4️⃣ Camera and Marker Setup
+- Connect the **AI Kit camera** to your computer.  
+- Place two **arUco markers** within the robot workspace.
 
-Enabling the TCP Server connection.
+```python
+# Example: Detect arUco markers using OpenCV
+import cv2
+import cv2.aruco as aruco
 
-Bringing the robot to its home position.
+frame = cv2.imread('markers.jpg')
+gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+dictionary = aruco.getPredefinedDictionary(aruco.DICT_4X4_50)
+corners, ids, _ = aruco.detectMarkers(gray, dictionary)
+aruco.drawDetectedMarkers(frame, corners, ids)
+cv2.imshow('Detected Markers', frame)
+```
 
-Sending control commands through Python socket scripts.
+---
 
-4. Camera and Marker Setup
+### 5️⃣ Path Planning and Execution
+- Plan a **linear motion path** between the two markers in the digital twin.  
+- Verify kinematics and execute the path on the real robot.
 
-Connect the AI Kit camera to your system.
+---
 
-Place two arUco markers in the robot’s workspace for path referencing.
+## 📦 Deliverables
 
-5. Path Planning and Execution
+Include the following in your GitHub repository:
+- 📝 **Detailed report** with all relevant kinematic equations  
+- 💻 **Program files** (Python, MATLAB, etc.)  
+- 🎥 **Video demonstration** of the robot executing the motion  
 
-Plan a linear path between the two marker positions in the digital twin.
-
-Verify the robot’s motion through simulation before executing it on the physical robot.
-
-Ensure robot calibration is accurate before execution.
-
-Deliverables
-
-Include the following in your repository:
-
-A detailed report with all relevant kinematic equations and design documentation.
-
-All program files used for simulation, path planning, and socket communication.
-
-A demonstration video showing the robot performing the planned motion.
-
+---
